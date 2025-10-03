@@ -6,9 +6,10 @@ interface SuggestionListProps {
 }
 
 const suggestions = [
-    'Can you explain how to play tennis?',
-    'What is the weather in Tokyo?',
-    'How do I make a really good fish taco?',
+    "ช่วยร่างอีเมลตอบลูกค้าแบบสุภาพและกระชับ",
+    'ร่างสคริปต์พูดนำเสนอโปรเจกต์นี้ใน 3 นาที',
+    'สภาพอากาศวันนี้ในกรุงเทพมหานคร',
+    // 'How do I make a really good fish taco?',
 ];
 
 export const SuggestionList = ({ onSuggestionClick }: SuggestionListProps) => {

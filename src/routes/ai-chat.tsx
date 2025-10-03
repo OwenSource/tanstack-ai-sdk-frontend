@@ -86,11 +86,16 @@ function RouteComponent() {
     };
 
     return (
-        <div className="max-w-3xl mx-auto p-6 relative size-full rounded-lg border h-[600px] bg-amber-100">
+        <div className="max-w-3xl mx-auto p-6 relative size-full rounded-lg border h-[600px] bg-white/50 shadow-md border-white/20">
             <div className="flex flex-col h-full">
                 <Conversation>
                     <ConversationContent>
-                        {messages.map((message) => (
+                        {messages.length === 0
+                            ? <div className="text-center mt-24">
+                                <h1 className="text-2xl font-bold">Welcome to AI Chat!</h1>
+                                <p className="text-gray-500">Start by typing your question or asking a question.</p>
+                            </div>
+                            : messages.map((message) => (
                             <Message from={message.role} key={message.id}>
                                 <MessageContent>
                                     {message.parts.map((part, i) => {

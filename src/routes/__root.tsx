@@ -1,21 +1,14 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { NavigationMenuDemo } from '@/components/nav'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
 const RootLayout = () => (
-    <div  className='w-full h-svh'>
+    <div className='w-full h-svh bg-[url(https://getwallpapers.com/wallpaper/full/7/b/0/1510626-white-wallpaper-texture-1920x1080-for-ipad.jpg)] bg-cover bg-center flex flex-col'>
         <div className="p-2 flex gap-2">
-            <Link to="/" className="[&.active]:font-bold">
-                Home
-            </Link>{' '}
-            <Link to="/about" className="[&.active]:font-bold">
-                About
-            </Link>
-            <Link to="/ai-chat" className='[&.active]:font-bold'>
-                Chat
-            </Link>
+            <NavigationMenuDemo />
         </div> 
         {/* <hr /> */}
-        <div className='overflow-auto items-center justify-center h-full flex'>
+        <div className='overflow-auto items-center justify-center flex flex-1'>
             <Outlet />
         </div>
         <TanStackRouterDevtools />
