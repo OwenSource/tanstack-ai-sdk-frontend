@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import ChatSupport from '@/components/chat-support'
 import './index.css'
+import './widget.css'
 
 
 if (document.readyState === 'loading') {

@@ -487,7 +487,7 @@ export const PromptInputTextarea = ({
   onChange,
   className,
   // placeholder = "What would you like to know?",
-  placeholder = "ถามอะไรก็ได้",
+  placeholder = "Ask anything",
   ...props
 }: PromptInputTextareaProps) => {
   const attachments = usePromptInputAttachments();
@@ -539,13 +539,7 @@ export const PromptInputTextarea = ({
 
   return (
     <Textarea
-      className={cn(
-        "w-full resize-none rounded-none border-none p-3 shadow-none outline-none ring-0",
-        "field-sizing-content bg-transparent dark:bg-transparent",
-        "max-h-48 min-h-16",
-        "focus-visible:ring-0",
-        className
-      )}
+      className={`chat-widget-prompt-textarea ${className}`}
       name="message"
       onChange={(e) => {
         onChange?.(e);

@@ -4,7 +4,7 @@ import {
     ExpandableChatFooter,
 } from "@/components/ui/chat/expandable-chat";
 
-import { GlobeIcon, MicIcon } from "lucide-react";
+// import { GlobeIcon, MicIcon } from "lucide-react";
 import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef, useState } from "react";
 import { DefaultChatTransport } from "ai";
@@ -12,39 +12,39 @@ import { Conversation, ConversationContent, ConversationScrollButton } from "./a
 import { Message, MessageContent } from "./ai-elements/message";
 import {
     PromptInput,
-    PromptInputActionAddAttachments,
-    PromptInputActionMenu,
-    PromptInputActionMenuContent,
-    PromptInputActionMenuTrigger,
-    PromptInputAttachment,
-    PromptInputAttachments,
-    PromptInputBody,
-    PromptInputButton,
-    type PromptInputMessage,
-    PromptInputModelSelect,
-    PromptInputModelSelectContent,
-    PromptInputModelSelectItem,
-    PromptInputModelSelectTrigger,
-    PromptInputModelSelectValue,
     PromptInputSubmit,
     PromptInputTextarea,
     PromptInputToolbar,
-    PromptInputTools,
+    type PromptInputMessage,
+    // PromptInputActionAddAttachments,
+    // PromptInputActionMenu,
+    // PromptInputActionMenuContent,
+    // PromptInputActionMenuTrigger,
+    // PromptInputAttachment,
+    // PromptInputAttachments,
+    // PromptInputBody,
+    // PromptInputButton,
+    // PromptInputModelSelect,
+    // PromptInputModelSelectContent,
+    // PromptInputModelSelectItem,
+    // PromptInputModelSelectTrigger,
+    // PromptInputModelSelectValue,
+    // PromptInputTools,
 } from '@/components/ai-elements/prompt-input';
 import { Response } from "./ai-elements/response";
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "./ai-elements/reasoning";
 
 export default function ChatSupport() {
-    const models = [
-        { id: 'gpt-4o', name: 'GPT-4o' },
-        { id: 'claude-opus-4-20250514', name: 'Claude 4 Opus' },
-        { id: 'qwen/qwen3-30b-a3b:free', name: 'qwen3-30b-a3b:free' },
-    ];
+    // const models = [
+    //     { id: 'gpt-4o', name: 'GPT-4o' },
+    //     { id: 'claude-opus-4-20250514', name: 'Claude 4 Opus' },
+    //     { id: 'qwen/qwen3-30b-a3b:free', name: 'qwen3-30b-a3b:free' },
+    // ];
 
     const [text, setText] = useState<string>('');
-    const [useWebSearch, setUseWebSearch] = useState<boolean>(false);
-    const [useMicrophone, setUseMicrophone] = useState<boolean>(false);
-    const [model, setModel] = useState<string>(models[0].id);
+    // const [useWebSearch, setUseWebSearch] = useState<boolean>(false);
+    // const [useMicrophone, setUseMicrophone] = useState<boolean>(false);
+    // const [model, setModel] = useState<string>(models[0].id);
     // const [isGenerating, setIsGenerating] = useState(false);
     // const [isLoading, setIsLoading] = useState<boolean>(false);
     // const [model, setModel] = useState<string>(models[0].id);
@@ -72,8 +72,8 @@ export default function ChatSupport() {
             },
             {
                 body: {
-                    model: model,
-                    webSearch: useWebSearch,
+                    // model: model,
+                    webSearch: false,
                 },
             },
         );
@@ -142,9 +142,9 @@ export default function ChatSupport() {
                 <Conversation className="relative w-full" style={{ height: 'full' }}>
                     <ConversationContent>
                         {messages.length === 0
-                            ? <div className="text-center mt-24">
-                                <h1 className="text-2xl font-bold">Welcome to AI Chat!</h1>
-                                <p className="text-gray-500">Start by typing your question or asking a question.</p>
+                            ? <div className="chat-widget-welcome-container">
+                                <h1 className="chat-widget-welcome-heading">Welcome to Inspire IVF!</h1>
+                                <p className="chat-widget-welcome-subtex">Ask us anything — our international team of maternity experts is here for you.</p>
                             </div>
                             : messages.map((message) => (
                                 <Message from={message.role} key={message.id}>
@@ -180,10 +180,10 @@ export default function ChatSupport() {
             </ExpandableChatBody>
             <ExpandableChatFooter className="bg-muted/25">
                 <PromptInput onSubmit={handleSubmit} className="mt-4" globalDrop multiple>
-                    <PromptInputBody>
-                        <PromptInputAttachments>
+                    <PromptInputToolbar>
+                        {/* <PromptInputAttachments>
                             {(attachment) => <PromptInputAttachment data={attachment} />}
-                        </PromptInputAttachments>
+                        </PromptInputAttachments> */}
                         <PromptInputTextarea
                             onChange={(e) => setText(e.target.value)}
                             value={text}
@@ -199,8 +199,17 @@ export default function ChatSupport() {
                                 }
                             }}
                         />
-                    </PromptInputBody>
-                    <PromptInputToolbar>
+                        <div style={(
+                            {
+                                height: '100%',
+                                flexGrow: 1,
+                                display: 'flex',
+                            }
+                        )}>
+                            <PromptInputSubmit disabled={!text && !status} status={status} />
+                        </div>
+                    </PromptInputToolbar>
+                    {/* <PromptInputToolbar>
                         <PromptInputTools>
                             <PromptInputActionMenu>
                                 <PromptInputActionMenuTrigger />
@@ -241,7 +250,7 @@ export default function ChatSupport() {
                             </PromptInputModelSelect>
                         </PromptInputTools>
                         <PromptInputSubmit disabled={!text && !status} status={status} />
-                    </PromptInputToolbar>
+                    </PromptInputToolbar> */}
                 </PromptInput>
             </ExpandableChatFooter>
         </ExpandableChat>
