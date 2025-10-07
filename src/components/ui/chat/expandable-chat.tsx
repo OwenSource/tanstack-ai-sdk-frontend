@@ -65,8 +65,8 @@ const ExpandableChat: React.FC<ExpandableChatProps> = ({
       >
         {children}
         <Button
-          variant="ghost"
-          size="icon"
+          // variant="ghost"
+          // size="icon"
           className="absolute top-2 right-2 sm:hidden"
           onClick={toggleChat}
         >
@@ -125,18 +125,32 @@ const ExpandableChatToggle: React.FC<ExpandableChatToggleProps> = ({
   ...props
 }) => (
   <Button
-    variant="default"
+    // variant="default"
     onClick={toggleChat}
     className={cn(
       "w-14 h-14 rounded-full shadow-md flex items-center justify-center hover:shadow-lg hover:shadow-black/30 transition-all duration-300",
       className,
     )}
+    // style={{
+    //   width: '3.5rem !important', // w-14
+    //   height: '3.5rem', // h-14
+    //   borderRadius: '9999px', // rounded-full
+    //   boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)', // shadow-md
+    //   display: 'flex',
+    //   alignItems: 'center',
+    //   justifyContent: 'center',
+    //   transitionProperty: 'all',
+    //   transitionDuration: '300ms',
+    //   transitionTimingFunction: 'var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1))',
+    // }}
+
     {...props}
+
   >
     {isOpen ? (
-      <X className="h-6 w-6" />
+      <X className="size-6" />
     ) : (
-      icon || <MessageCircle className="h-6 w-6" />
+        icon || <MessageCircle className="size-6" />
     )}
   </Button>
 );
