@@ -4,7 +4,6 @@ import {
     ExpandableChatFooter,
 } from "@/components/ui/chat/expandable-chat";
 
-// import { GlobeIcon, MicIcon } from "lucide-react";
 import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef, useState } from "react";
 import { DefaultChatTransport } from "ai";
@@ -16,42 +15,22 @@ import {
     PromptInputTextarea,
     PromptInputToolbar,
     type PromptInputMessage,
-    // PromptInputActionAddAttachments,
-    // PromptInputActionMenu,
-    // PromptInputActionMenuContent,
-    // PromptInputActionMenuTrigger,
-    // PromptInputAttachment,
-    // PromptInputAttachments,
-    // PromptInputBody,
-    // PromptInputButton,
-    // PromptInputModelSelect,
-    // PromptInputModelSelectContent,
-    // PromptInputModelSelectItem,
-    // PromptInputModelSelectTrigger,
-    // PromptInputModelSelectValue,
-    // PromptInputTools,
 } from '@/components/ai-elements/prompt-input';
 import { Response } from "./ai-elements/response";
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "./ai-elements/reasoning";
 
+import { chatStorage } from "@/utils/chat-storage";
+
 export default function ChatSupport() {
-    // const models = [
-    //     { id: 'gpt-4o', name: 'GPT-4o' },
-    //     { id: 'claude-opus-4-20250514', name: 'Claude 4 Opus' },
-    //     { id: 'qwen/qwen3-30b-a3b:free', name: 'qwen3-30b-a3b:free' },
-    // ];
 
     const [text, setText] = useState<string>('');
-    // const [useWebSearch, setUseWebSearch] = useState<boolean>(false);
-    // const [useMicrophone, setUseMicrophone] = useState<boolean>(false);
-    // const [model, setModel] = useState<string>(models[0].id);
-    // const [isGenerating, setIsGenerating] = useState(false);
-    // const [isLoading, setIsLoading] = useState<boolean>(false);
-    // const [model, setModel] = useState<string>(models[0].id);
+    const [isGetMessagesComplete, setIsGetMessagesComplete] = useState(false);
+
     const {
         messages,
         status,
-        sendMessage
+        sendMessage,
+        setMessages
     } = useChat({
         transport: new DefaultChatTransport({
             api: 'http://localhost:3000/ai-chat'
@@ -79,72 +58,33 @@ export default function ChatSupport() {
         );
         setText('');
     };
-    const messagesRef = useRef<HTMLDivElement>(null);
 
+    // Get messages from LocalStorage
     useEffect(() => {
-        if (messagesRef.current) {
-            messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+        const storedMessages = chatStorage.getMessages();
+        if (storedMessages.length > 0) {
+            setMessages(storedMessages)
         }
-    }, [messages]);
 
+        setIsGetMessagesComplete(true)
+    }, [setMessages])
 
-    // const onSubmit = (message: PromptInputMessage) => {
-    //     const hasText = Boolean(message.text);
-    //     const hasAttachments = Boolean(message.files?.length);
+    // Save messages to LocalStorage
+    useEffect(() => {
+        if (!isGetMessagesComplete) return;
 
-    //     if (!(hasText || hasAttachments)) {
-    //         return;
-    //     }
-
-    //     sendMessage(
-    //         {
-    //             text: message.text || 'Sent with attachments',
-    //             files: message.files
-    //         },
-    //         {
-    //             body: {
-    //                 model: 'qwen/qwen3-30b-a3b:free',
-    //                 webSearch: useWebSearch,
-    //             },
-    //         },
-    //     );
-    //     setText('');
-    // };
-
-    // const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    //     setText(e.target.value);
-    // };
-
-
-
-    // const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    //     if (e.key === "Enter" && !e.shiftKey) {
-    //         e.preventDefault();
-    //         if (isGenerating || isLoading || !text) return;
-    //         setIsGenerating(true);
-    //         onSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
-    //     }
-    // };
+        chatStorage.saveMessages(messages)
+    }, [messages, isGetMessagesComplete])
 
     return (
         <ExpandableChat size="md" position="bottom-right">
-            {/* <ExpandableChatHeader className="bg-muted/60 flex-col text-center justify-center">
-                <h1 className="text-xl font-semibold">Chat with our AI ✨</h1>
-                <p>Ask any question for our AI to answer</p>
-                <div className="flex gap-2 items-center pt-2">
-                    <Button variant="secondary" onClick={() => setMessages([])}>
-                        New Chat
-                    </Button>
-                    <Button variant="secondary">See FAQ</Button>
-                </div>
-            </ExpandableChatHeader> */}
             <ExpandableChatBody>
                 <Conversation className="relative w-full" style={{ height: 'full' }}>
                     <ConversationContent>
                         {messages.length === 0
                             ? <div className="chat-widget-welcome-container">
                                 <h1 className="chat-widget-welcome-heading">Welcome to Inspire IVF!</h1>
-                                <p className="chat-widget-welcome-subtex">Ask us anything — our international team of maternity experts is here for you.</p>
+                                <p className="chat-widget-welcome-subtext">Ask us anything — our international team of maternity experts is here for you.</p>
                             </div>
                             : messages.map((message) => (
                                 <Message from={message.role} key={message.id}>
@@ -181,9 +121,6 @@ export default function ChatSupport() {
             <ExpandableChatFooter className="bg-muted/25">
                 <PromptInput onSubmit={handleSubmit} className="mt-4" globalDrop multiple>
                     <PromptInputToolbar>
-                        {/* <PromptInputAttachments>
-                            {(attachment) => <PromptInputAttachment data={attachment} />}
-                        </PromptInputAttachments> */}
                         <div style={{
                             position: 'relative',
                             width: '100%',
@@ -209,48 +146,6 @@ export default function ChatSupport() {
                             </div>
                         </div>
                     </PromptInputToolbar>
-                    {/* <PromptInputToolbar>
-                        <PromptInputTools>
-                            <PromptInputActionMenu>
-                                <PromptInputActionMenuTrigger />
-                                <PromptInputActionMenuContent>
-                                    <PromptInputActionAddAttachments />
-                                </PromptInputActionMenuContent>
-                            </PromptInputActionMenu>
-                            <PromptInputButton
-                                onClick={() => setUseMicrophone(!useMicrophone)}
-                                variant={useMicrophone ? 'default' : 'ghost'}
-                            >
-                                <MicIcon size={16} />
-                                <span className="sr-only">Microphone</span>
-                            </PromptInputButton>
-                            <PromptInputButton
-                                onClick={() => setUseWebSearch(!useWebSearch)}
-                                variant={useWebSearch ? 'default' : 'ghost'}
-                            >
-                                <GlobeIcon size={16} />
-                                <span>Search</span>
-                            </PromptInputButton>
-                            <PromptInputModelSelect
-                                onValueChange={(value) => {
-                                    setModel(value);
-                                }}
-                                value={model}
-                            >
-                                <PromptInputModelSelectTrigger>
-                                    <PromptInputModelSelectValue />
-                                </PromptInputModelSelectTrigger>
-                                <PromptInputModelSelectContent>
-                                    {models.map((model) => (
-                                        <PromptInputModelSelectItem key={model.id} value={model.id}>
-                                            {model.name}
-                                        </PromptInputModelSelectItem>
-                                    ))}
-                                </PromptInputModelSelectContent>
-                            </PromptInputModelSelect>
-                        </PromptInputTools>
-                        <PromptInputSubmit disabled={!text && !status} status={status} />
-                    </PromptInputToolbar> */}
                 </PromptInput>
             </ExpandableChatFooter>
         </ExpandableChat>
