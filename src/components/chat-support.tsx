@@ -184,29 +184,29 @@ export default function ChatSupport() {
                         {/* <PromptInputAttachments>
                             {(attachment) => <PromptInputAttachment data={attachment} />}
                         </PromptInputAttachments> */}
-                        <PromptInputTextarea
-                            onChange={(e) => setText(e.target.value)}
-                            value={text}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" && !e.shiftKey) {
-                                    e.preventDefault();
-                                    if (status === "streaming" || !text.trim()) return;
+                        <div style={{
+                            position: 'relative',
+                            width: '100%',
+                        }}>
 
-                                    handleSubmit({
-                                        text: text,
-                                        files: undefined
-                                    })
-                                }
-                            }}
-                        />
-                        <div style={(
-                            {
-                                height: '100%',
-                                flexGrow: 1,
-                                display: 'flex',
-                            }
-                        )}>
-                            <PromptInputSubmit disabled={!text && !status} status={status} />
+                            <PromptInputTextarea
+                                onChange={(e) => setText(e.target.value)}
+                                value={text}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" && !e.shiftKey) {
+                                        e.preventDefault();
+                                        if (status === "streaming" || !text.trim()) return;
+
+                                        handleSubmit({
+                                            text: text,
+                                            files: undefined
+                                        })
+                                    }
+                                }}
+                            />
+                            <div className="chat-widget-prompt-submit-wrapper">
+                                <PromptInputSubmit disabled={!text && !status} status={status} />
+                            </div>
                         </div>
                     </PromptInputToolbar>
                     {/* <PromptInputToolbar>

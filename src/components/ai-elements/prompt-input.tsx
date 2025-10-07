@@ -675,7 +675,7 @@ export const PromptInputSubmit = ({
   return (
     <Button
       aria-label="Submit"
-      className={cn("gap-1.5 rounded-lg", className)}
+      className={`chat-widget-btn-submit ${className}`}
       size={size}
       type="submit"
       variant={variant}

@@ -352,6 +352,50 @@
   gap: 0.25rem;
 }
 
+.chat-widget-prompt-submit-wrapper {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+}
+
+/* ================================
+   SUBMIT BUTTON
+   ================================ */
+
+.chat-widget-btn-submit {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--chat-widget-primary);
+  color: var(--chat-widget-primary-foreground);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 150ms;
+  border: none;
+  cursor: pointer;
+}
+
+.chat-widget-btn-submit:hover:not(:disabled) {
+  background-color: #d94451;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.chat-widget-btn-submit:disabled {
+  background-color: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chat-widget-btn-submit .chat-widget-icon-sm {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 /* Utility Classes */
 .chat-widget-sr-only {
   position: absolute;
